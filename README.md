@@ -60,3 +60,12 @@ Blender 便携版安装在 `cards/holo-forge/tools/`（忽略提交），首次�
 - 修改视频内容直接编辑 `remotion-guide/src/`；修改帧率、尺寸或时长时，同步 `Root.tsx` 和 `video-settings.ts`，并更新播放器章节时间。
 - Vite 对 React、Remotion 与媒体依赖去重，避免嵌套工程加载多个上下文实例。
 - 卡片静态封面在 `public/cards/remotion-guide/cover.png`；实际播放不请求 MP4 文件。
+
+## CHIMERA 收藏（005）
+
+`entries.ts` 新增 `chimera-bohemian-005`：把 1080×1920、60 fps 的《波西米亚狂想曲》四声部 3D 人声可视化作为一张视频卡接入。
+
+- 卡片资源：`public/cards/chimera-bohemian/cover.png`（1.68:1 卡片封面）、`video.mp4`、`poster-9x16.png`、`poster-3x4.png`、`poster-4x3.png`。
+- 新增 `kind: 'video'`：详情用原生 `<video controls playsInline>` 播放 MP4，海报取第一条图片结果；不再走 Remotion 播放器。
+- 模型标注为 `DeepSeek-V4.1-Flash High`。
+- 本地预览：`npm run dev` 后打开 `http://127.0.0.1:5175/Skill-Gallery/`。

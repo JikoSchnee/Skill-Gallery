@@ -2,7 +2,7 @@ export interface GalleryEntry {
   id: string; number: string; skill: string; source: string; title: string;
   summary: string; description: string; model: string | null; date: string;
   tags: string[]; cover?: string; artwork: string; config: string;
-  results: { title: string; url: string; kind: 'image' | 'link' | 'demo' | 'remotion' }[];
+  results: { title: string; url: string; kind: 'image' | 'link' | 'demo' | 'remotion' | 'video' }[];
   process: { title: string; text: string }[]; reflection: string | null;
 }
 export const assetUrl = (path: string) => path.startsWith('/') ? `${import.meta.env.BASE_URL}${path.slice(1)}` : path;
@@ -73,5 +73,25 @@ export const entries: GalleryEntry[] = [{
     { title: '枝语 · 递归生长', text: '让枝条逐层分裂、生长和长叶，种子与分枝参数共同决定每棵植物的形态。' },
   ],
   reflection: '同一组规则可以生成许多不同的作品。保留种子与参数，让喜欢的结果可以重现，也让探索过程成为作品的一部分。',
+}, {
+  id: 'chimera-bohemian-005', number: '005', skill: 'CHIMERA',
+  source: 'https://github.com/jamesondh/chimera-vocal-synth', title: '让声带，被看见。',
+  summary: '四声部的物理建模人声，和一张能看见口腔的 3D 脸。',
+  description: '把 CHIMERA 的 HumanFrame 与原始 anatomy3d.ts 接起来，渲染《波西米亚狂想曲》51 秒四声部段落：四个头各自按歌词与节奏摇摆，演唱时以口腔为中心放大，休止时缩回。成片 1080×1920、60 fps，并配套 9:16 / 3:4 / 4:3 封面。',
+  model: 'DeepSeek-V4.1-Flash High', date: '2026-11-20', tags: ['物理建模', '3D 解剖', '人声可视化', '代码视频'],
+  cover: '/cards/chimera-bohemian/cover.png', artwork: '/cards/chimera-bohemian/cover.png', config: '',
+  results: [
+    { title: '播放 3D 人声可视化', url: '/cards/chimera-bohemian/video.mp4', kind: 'video' },
+    { title: '9:16 封面', url: '/cards/chimera-bohemian/poster-9x16.png', kind: 'image' },
+    { title: '3:4 封面', url: '/cards/chimera-bohemian/poster-3x4.png', kind: 'image' },
+    { title: '4:3 封面', url: '/cards/chimera-bohemian/poster-4x3.png', kind: 'image' },
+    { title: '下载 1080p60 MP4', url: '/cards/chimera-bohemian/video.mp4', kind: 'link' },
+  ],
+  process: [
+    { title: '解剖 · 从 HumanFrame 到原版 anatomy3d', text: '把 CLI 导出的 100 Hz 几何、17 个 articulator 与 rest 姿态接进原版 anatomy3d.ts，让气道、舌、唇和声带按真实发声数据扫成 3D。' },
+    { title: '动作 · 每个声部唱自己的词', text: '用 syllables 把歌词对到音符，再按词首、延音、重音、时值和休止生成每个声部独立的 nod/tilt；不是共享的节拍正弦。' },
+    { title: '呈现 · 竖屏四卡片与三种封面', text: '排成头1 头2 / 数据1 数据2 / 头3 头4 / 数据3 数据4 的竖屏卡片，演唱时缓入缓出放大口腔，停止缩回；再用代码生成 9:16、3:4、4:3 封面。' },
+  ],
+  reflection: '把一段歌拆成几何、遥测、动作和排版后，最容易忽略的是“停”的时刻：休止时缩回全头，反而让下一次开口更有重量。',
 }] satisfies GalleryEntry[];
 entries.sort((a, b) => a.number.localeCompare(b.number));

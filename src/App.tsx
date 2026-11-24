@@ -11,6 +11,8 @@ function Detail({ entry, onClose, returnFocus }: { entry: GalleryEntry; onClose:
   const dialog = useRef<HTMLDialogElement>(null);
   const demo = entry.results.find(result => result.kind === 'demo');
   const video = entry.results.find(result => result.kind === 'remotion');
+  const movie = entry.results.find(result => result.kind === 'video');
+  const poster = entry.results.find(result => result.kind === 'image')?.url;
   useEffect(() => {
     const previous = returnFocus;
     const modal = dialog.current;
@@ -19,10 +21,10 @@ function Detail({ entry, onClose, returnFocus }: { entry: GalleryEntry; onClose:
     modal?.showModal();
     return () => { modal?.close(); document.body.style.overflow = overflow; previous?.focus({ preventScroll: true }); };
   }, []);
-  return <dialog ref={dialog} className={`detail-dialog${video ? ' video-detail' : ''}`} aria-labelledby="detail-title" onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+  return <dialog ref={dialog} className={`detail-dialog${video ? ' video-detail' : movie ? ' movie-detail' : ''}`} aria-labelledby="detail-title" onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div className="detail-shell"><button className="close-button" onClick={onClose} aria-label="关闭详情" autoFocus>×</button>
-      <div className={`detail-preview${demo ? ' demo-preview' : video ? ' video-preview' : ''}`}><div className="preview-label"><Mark small/><span>COLLECTION / {entry.number}</span><span>✦</span></div>
-        {video ? <><VideoPlayer/><a className="demo-open" href={assetUrl(video.url)} target="_blank" rel="noreferrer">独立打开播放器 ↗</a></> : demo ? <><iframe className="result-demo" src={assetUrl(demo.url)} title={`${entry.skill} 交互成果`} allow="fullscreen" allowFullScreen/><a className="demo-open" href={assetUrl(demo.url)} target="_blank" rel="noreferrer">独立打开演示 ↗</a></> : <><div className="large-stage"><SkillCard entry={entry}/></div><p className="interaction-hint">移动指针，探索卡片上的光影</p><div className="preview-bottom">HOLOGRAPHIC FOIL <span>{entry.number} — SKILL GALLERY</span></div></>}
+      <div className={`detail-preview${demo ? ' demo-preview' : movie ? ' video-preview movie-preview' : video ? ' video-preview' : ''}`}><div className="preview-label"><Mark small/><span>COLLECTION / {entry.number}</span><span>✦</span></div>
+        {movie ? <><video className="result-video" src={assetUrl(movie.url)} poster={poster ? assetUrl(poster) : undefined} controls playsInline preload="metadata"/><a className="demo-open" href={assetUrl(movie.url)} target="_blank" rel="noreferrer">全屏打开视频 ↗</a></> : video ? <><VideoPlayer/><a className="demo-open" href={assetUrl(video.url)} target="_blank" rel="noreferrer">独立打开播放器 ↗</a></> : demo ? <><iframe className="result-demo" src={assetUrl(demo.url)} title={`${entry.skill} 交互成果`} allow="fullscreen" allowFullScreen/><a className="demo-open" href={assetUrl(demo.url)} target="_blank" rel="noreferrer">独立打开演示 ↗</a></> : <><div className="large-stage"><SkillCard entry={entry}/></div><p className="interaction-hint">移动指针，探索卡片上的光影</p><div className="preview-bottom">HOLOGRAPHIC FOIL <span>{entry.number} — SKILL GALLERY</span></div></>}
       </div>
       <div className="detail-content"><span className="eyebrow">EXPLORATION {entry.number}</span><h2 id="detail-title">{entry.skill}</h2><p className="detail-subtitle">{entry.title}</p><div className="tags">{entry.tags.map(tag => <span key={tag}>{tag}</span>)}</div><p className="description">{entry.description}</p>
         <dl className="detail-metadata"><div><dt>使用模型</dt><dd>{entry.model ?? '待补充'}</dd></div><div><dt>尝试日期</dt><dd>{dateLabel(entry.date)}</dd></div></dl>

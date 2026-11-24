@@ -1,0 +1,230 @@
+================================================================================
+Ape Synth 放屁动画渲染报告
+fart_melody_100bpm  |  100 BPM  |  Farts Only  |  X-ray  |  1920x1080 / 30 fps
+================================================================================
+生成时间     2026-11-24 (Asia/Shanghai)
+工作目录     E:\coding\SKILL GALLERY
+项目来源     https://github.com/AbyssShadows/ape-synth
+本机克隆     work\ape-synth  (commit 1f3e0d92eea92af0e9f4edf9b244e145ab360091, 1.2.0)
+输出目录     output\
+
+--------------------------------------------------------------------------------
+1. 结论
+--------------------------------------------------------------------------------
+已生成并校验通过：
+  output\fart_melody_100bpm.mp4   1920x1080, H.264 High, 30 fps, AAC 48 kHz 立体声, 12.70 s
+  output\fart_melody_100bpm.wav   48 kHz / 16 bit / 立体声, 10.70 s（纯放屁，无人声）
+  output\fart_melody_100bpm.json  实际送入合成器的曲谱（含小节、放屁声部、移调结果）
+  output\render_report.txt        本文件
+
+视频由 Ape Synth 自身的 X-ray 场景渲染（EEVEE），25 个音符各由 fartsynth 独立合成一个
+放屁音，音高/时值与简谱一一对应；画面里可见完整 3D 身体、肠道（胃/小肠/结肠）、气体气泡、
+肛门出口发光与每次放屁的身体弹动，并与音轨逐帧对齐。
+
+--------------------------------------------------------------------------------
+2. 环境检查
+--------------------------------------------------------------------------------
+Blender        5.2.4 LTS (build 2026-11-10)  —— 已下载到 work\blender-5.2.4-windows-x64\
+               插件 blender_manifest.toml 要求 blender_version_min = "5.2.0"，满足
+GPU            NVIDIA RTX 3070 8 GB, 驱动 617.42；EEVEE 后台渲染测试通过
+音频合成器     ape_synth\bin\windows-x64\chimera.exe（仓库自带，可执行）
+numpy          随 Blender 5.2 Python 提供（引擎依赖）
+ffmpeg         本机无系统 ffmpeg；用 pip 安装 imageio-ffmpeg 9.0.2 取得带 libx264/aac 的
+               ffmpeg 二进制，用于最终封装（视频由 Blender 逐帧渲染）
+插件安装       未安装进用户 Preferences，而是按 README 第 10 节直接调用
+               `blender -b <blend> --python ape_synth/engine/cli.py -- ...`，与面板按钮
+               走同一条引擎路径（面板只负责拼这条命令）
+
+--------------------------------------------------------------------------------
+3. 角色 .blend：项目不提供，需自建（重要说明）
+--------------------------------------------------------------------------------
+已核实：仓库里只有插件代码、songs/、profiles/、fonts/ 和 chimera 可执行文件，
+没有 .blend 角色，也没有示例场景；README 第 1 节明确要求用户自备 BAYC ape（Advanced
+Skeleton 骨架 + 面部形态键）或 Jnkyz FBX。因此不存在“默认角色”可直接渲染。
+
+本机也没有任何可用的 BAYC/Jnkyz 角色文件（已全盘搜索 *.blend / *.fbx / *.glb）。
+
+为完成“真实渲染”而不是停在说明阶段，本任务按项目自身的角色契约（profiles/README.md）
+用 Blender Python 建了一个替身角色 work\char\build_ape.py -> work\char\ape.blend：
+  - 骨架（Y-up，厘米单位，绕 X 轴 +90°，与 Maya/Mixamo 导出一致）包含引擎必需的
+    Hips, Spine, Spine1, Spine2, Neck, Head，以及左右 Shoulder/Arm/ForeArm/Hand/
+    UpLeg/Leg/Foot；Head 骨高度 169.04 cm，使引擎的 cam_dz 偏移为 0
+  - ProcApe_Fur_GEO   躯干/颈/双臂/双腿/双脚（1938 顶点）
+  - ProcApe_Head_GEO  颅骨 + 眉弓 + 上颌 + 双耳 + 独立下颌（778 顶点），
+                      含 pose keys: jawOpen, mouthClose, mouthFunnel, mouthPucker,
+                      mouthSmileLeft/Right, browInnerUp, cheekPuff
+  - ProcApe_Mouth_GEO 舌（独立岛）+ 上下牙龈 + 10 颗牙（922 顶点），
+                      含 tongueOut / jawOpen / Tongue_TipUp
+  - ProcApe_Eyes_GEO  双眼球（228 顶点）
+  - 角色 profile: ape_synth\profiles\proc_ape.json（新增，仅 1 个 JSON，未改引擎代码）
+    含 base_pose 让双臂自然下垂 38°，其余交给引擎默认值
+
+Character check（cli.py --check）结果：Ready to sing.
+  Profile / Armature / Head / Mouth / Skin / Eyes 全部识别成功
+
+⚠ 这是“按 BAYC 契约自建的替身猿”，不是 BAYC 官方资产，也不是用户自己的角色。
+   若你提供自己的 BAYC .blend（或 Jnkyz FBX 另存 .blend），用第 11 节命令把
+   -Blend 换成你的文件、--profile 改成 bayc（或 jnkyz）即可得到同一支视频，无需改脚本。
+
+--------------------------------------------------------------------------------
+4. 曲谱解析（简谱 -> Ape Synth song JSON）
+--------------------------------------------------------------------------------
+工程格式（engine/bayc_songs.py）：{"bpm", "t0", "lyrics", "notes": [[pitch, beats], ...],
+"farts": {"notes": [...], "bend": [...]}}。音高用音名（C4=60）或 MIDI 号；无小节概念，
+因此小节信息以附加字段 "bars" / "jianpu_source" / "notation_notes" 保留（引擎会原样透传，
+不参与合成）。
+
+1=C 大调，基础八度 4（C4=60）；"'" 升八度，"#" 升半音，"_" 一条下划线 = 八分音符 0.5 拍。
+
+小节     简谱                          解析（音高/时值）                          合计
+bar 1    4_ 4_ 4_ 4_ 4_ 4_ 2'          F4×6 (0.5)  + D5 (1.0)                     4.0 拍 ✅
+bar 2    4_ 4_ 1' 4_ 4_ #6             F4 F4 (0.5) + C5 (1.0) + F4 F4 (0.5) + A#4 (1.0)  4.0 拍 ✅
+bar 3    4_ 4_ 4_ 4_ 4_ 4_ 2'          F4×6 (0.5)  + D5 (1.0)                     4.0 拍 ✅
+bar 4    4_ 4_ 1'_ 4_ #6               F4 F4 (0.5) + C5 (0.5) + F4 (0.5) + A#4 (2.0)      4.0 拍 ✅
+
+歧义处理（已在 JSON 的 "notation_notes" 中写明）：
+  bar 4 若把 #6 视作四分音符，则只有 3 拍，凑不满 4/4。为使四小节都成立、且不改动任何
+  音高/八度/升降号/顺序，末音 #6 取二分音符（2 拍）—— 这是唯一既保持全部记谱信息
+  又让每小节等于 4 拍的读法。若你的原意是“3 拍 + 1 拍休止”，改 JSON 最后一项为
+  ["A#4", 1.0], ["rest", 1.0] 即可，其余流程不变。
+
+共 25 个音，16 拍，100 BPM -> 9.6 s + t0 0.5 s 前奏 = 10.1 s（音频实际 10.70 s，
+含末音 rip 的衰减尾）。
+
+验证：`python ape_synth/engine/bayc_songs.py check <json>` -> 25 notes, 100 bpm, 10.1 s,
+F4-D5；随后 cli.py 用 chimera 拆分音节，25 个音节正好对上 25 个音（无 mismatch）。
+
+--------------------------------------------------------------------------------
+5. Farts Only 模式（声音）
+--------------------------------------------------------------------------------
+命令参数：--mode farts  （引擎内部：songtools.prepare -> fart_cover()，人声增益 0）
+
+- 人声音轨仍然被合成（用于 timing/音节校验），但混音时 voice_gain=0.0，成品里没有任何
+  人声、也没有任何乐器，只有 fartsynth 的放屁合成结果。
+- 每个音符 -> 一个独立的放屁事件（25/25），不是循环播放采样：fartsynth.py 用
+  “脉动阀门 + 谐振管”的源-滤波模型逐音合成，脉动率就是音高。
+- 音高：引擎按自身规则把旋律整体移调 -12 半音（male 声部范围），再按 fart_cover 移到
+  放屁最好听的音区：F3(53) / A#3(58) / C4(60) / D4(62)。音高与简谱 4 / #6 / 1' / 2'
+  的级进与大三度、八度关系完全一致。
+- 时值：八分音符 0.5 拍 -> toot，四分音符 1.0 拍 -> parp，末音 2.0 拍 -> rip（自动加
+  loudness 1.15）。统计：toot 20 个、parp 4 个、rip 1 个 —— 不同音符确实有不同音色。
+- 实测每个事件的起止时间（farts.json）：0.500 s 起，最后一个 8.900-10.052 s，共 10.70 s。
+
+--------------------------------------------------------------------------------
+6. X-ray 模式（画面）
+--------------------------------------------------------------------------------
+命令参数：--look xray（bayc_xray.py）
+- 角色变成黑色背景上的发光线框，解剖结构按角色实测尺寸生成：喉（amber 随声音亮度）、
+  声带、气管/支气管、肺、食道、胃、小肠、结肠、气体气泡、肛门出口。
+- 放屁声部存在时额外生成：肠道内气泡沿结肠下行（bubble_travel 1.5 s）、
+  肛门出口发光（animate_glow）、每次放屁的身体反应（toot_pop / fart_kick）、
+  左下角“SPHINCTER”示波盘与实时音高读数（如 "175 HZ F3"）、左上角 GAS 波形面板。
+- 口腔内部使用角色自己的舌/牙/牙龈（绿色/白色/粉色），没有借用人类头部解剖。
+- 解剖“是否在体内”自检（14 帧采样，射线法）：
+    XR_folds    420/420    inside   （最小 3.28 cm）
+    XR_trachea 1344/1344   inside   （最小 0.20 cm）
+    XR_lungs   1344/1344   inside   （最小 0.00 cm）
+    XR_gut    13300/13300  inside   （最小 0.00 cm）
+    XR_gas     6160/6160   inside   （最小 0.00 cm）
+    XR_exit     336/336    inside   （最小 0.08 cm）
+    XR_throat  1035/1120   inside   （85 点最多越界 0.45 cm，见第 9 节）
+  引擎因此打印 "anatomy built inside him: ..." 与一条 throat 的 WARNING。
+
+--------------------------------------------------------------------------------
+7. 渲染参数与流程
+--------------------------------------------------------------------------------
+引擎默认构图是 1080x1080 + 100 mm 镜头（CFG["resolution"]、setup_stage）。本任务要求
+1920x1080，故在引擎构建完成后、渲染之前做了一次“舞台重定向”（work\char\stage.py，
+只改相机/输出参数，不改动画、不改引擎代码）：
+    resolution 1920x1080, fps 30
+    lens 45 mm (sensor 36 mm, HORIZONTAL fit)
+    相机环绕半径 x1.26（3.75 m -> 4.72 m），瞄准点下移 0.30 m
+  -> 全身（190 cm）完整入画，含双腿与双脚；HUD 仍在画面内。
+  动画本身、放屁时序、解剖结构完全由引擎生成，未做任何手工 K 帧。
+
+渲染（EEVEE，taa 16 samples，无运动模糊，Standard 视图变换，Bloom 0.45）：
+  blender -b <built.blend> --python work\char\stage.py -- frames work\frames_final
+  381 帧 PNG（1920x1080，约 0.4 s/帧），无丢帧
+封装（Blender 自带 FFmpeg 的 VSE 序列条在无窗口模式下不能生成图像序列条，改用
+imageio-ffmpeg 提供的 ffmpeg 9.0.2）：
+  ffmpeg -framerate 30 -i frame_%04d.png -i fart_melody_100bpm.wav
+         -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -profile:v high
+         -c:a aac -b:a 192k -ar 48000 -movflags +faststart
+
+音画同步：音轨与帧序列都从第 1 帧 = t0 起算；画面里的 GAS 波形、音高读数、肛门示波盘、
+气泡与身体弹动均由同一条 farts.json 驱动，逐帧一致。
+
+--------------------------------------------------------------------------------
+8. 输出与可播放性检查（实测）
+--------------------------------------------------------------------------------
+ffmpeg -i output\fart_melody_100bpm.mp4
+  Duration 00:00:12.70, start 0.000000, bitrate 7937 kb/s
+  Stream #0:0  Video: h264 (High) (avc1), yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 30 fps
+  Stream #0:1  Audio: aac (LC), 48000 Hz, stereo, 213 kb/s
+
+逐帧解码（signalstats，381 帧全部解出）：
+  解码帧数 381 = 12.70 s x 30 fps，无缺帧
+  YMAX 最小 237 / 平均 242.5 / 最大 254 —— 每一帧都有高亮线框，无黑帧
+  YMAX < 60 的帧数：0
+音量（volumedetect）：mean -20.3 dB, max -4.5 dB —— 有声音、未削波
+
+WAV：wave 头校验 2 声道 / 48000 Hz / 16 bit / 513599 帧 = 10.70 s
+JSON：25 个 notes、25 个 farts、bars 四小节各 4.0 拍、bpm 100、t0 0.5
+
+--------------------------------------------------------------------------------
+9. 实际限制（不伪造）
+--------------------------------------------------------------------------------
+1) 角色不是 BAYC 官方资产：项目不提供角色 .blend，本视频用的是按同一契约自建的替身猿。
+   外观与 BAYC 原版不同（更简约的线框人体 + 猿吻部），但骨架/形态键/表演管线完全一致。
+2) 没有“弯腰深蹲”段落：引擎的 auto_bend() 只在总拍数 >= 24 时插入 bend；本旋律 16 拍，
+   因此 bend 为空（JSON 中 "farts".bend 不存在）。每次放屁仍有骨盆弹动、肠道气泡、
+   肛门发光与示波盘，这是引擎对短曲的实际行为，不是渲染缺失。要强制弯腰只能改旋律长度。
+3) 没有帽子/耳朵抖动：替身角色没有 Hat_Jiggle / Ear_L / Ear_R 骨骼（引擎日志
+   "WARNING: no jiggle on [...]"），这两项是 BAYC/Jnkyz 角色的附加骨骼特性。
+4) 24 个表情形态键缺失（mouthStretch*, press*, fff_M 等）：引擎仅警告，不影响 Farts Only
+   （该模式本就把口型键静音）；唇同步相关的最小四键 jawOpen/mouthClose/mouthFunnel/
+   mouthPucker 均存在。
+5) 喉咙（XR_throat）85/1120 点在个别帧越出皮肤最多 0.45 cm：这是引擎把 BAYC 尺寸的喉管
+   拟合到替身头部时产生的微小穿插（引擎自带 inside check 报的 WARNING），线框尺度下不可见；
+   其余 6 组解剖结构 100% 在体内。
+6) 引擎自带的 --render 输出是 1080x1080；本视频的 1920x1080 来自第 7 节的舞台重定向，
+   属于提交要求的分辨率适配，未改动动画数据。
+
+--------------------------------------------------------------------------------
+10. 复现命令（可直接粘贴）
+--------------------------------------------------------------------------------
+# 0) 构建替身角色（可选；已生成 work\char\ape.blend）
+work\blender-5.2.4-windows-x64\blender.exe -b --factory-startup --python work\char\build_ape.py
+
+# 1) 引擎构建场景（Farts Only + X-ray，引擎默认方形构图）
+work\blender-5.2.4-windows-x64\blender.exe -b work\char\ape.blend ^
+  --python work\ape-synth\ape_synth\engine\cli.py -- ^
+  --song work\song\fart_melody_100bpm.json --mode farts --look xray --profile proc_ape ^
+  --out work\run2 --cfg "{\"toot_pop\": 1.8, \"fart_kick\": 1.6}"
+
+# 2) 1920x1080 / 30 fps 逐帧渲染
+work\blender-5.2.4-windows-x64\blender.exe -b work\run2\...\*_fartsonly_xray.blend ^
+  --python work\char\stage.py -- frames work\frames_final
+
+# 3) 封装 MP4（H.264 + AAC）
+ffmpeg -framerate 30 -i work\frames_final\frame_%04d.png -i output\fart_melody_100bpm.wav ^
+  -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -profile:v high ^
+  -c:a aac -b:a 192k -ar 48000 -movflags +faststart output\fart_melody_100bpm.mp4
+
+--------------------------------------------------------------------------------
+11. 文件清单
+--------------------------------------------------------------------------------
+output\fart_melody_100bpm.mp4    12.6 MB   最终视频
+output\fart_melody_100bpm.wav     2.05 MB  纯放屁音轨（无人声）
+output\fart_melody_100bpm.json    3.85 KB  实际曲谱（含 bars / farts / 移调）
+output\render_report.txt                  本报告
+output\poster_frame.png          0.65 MB  预览静帧（第 23 帧，第一次放屁瞬间；非交付必需）
+
+过程文件（可删）：
+work\ape-synth\                 项目克隆
+work\blender-5.2.4-windows-x64\ Blender 5.2.4
+work\char\ape.blend             替身角色
+work\run2\..._fartsonly_xray\   引擎场景 .blend、build.log、result.json、track/geom/farts.json
+work\frames_final\              381 张 1920x1080 PNG
+
+================================================================================

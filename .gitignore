@@ -5,3 +5,20 @@ dist/
 cards/*/tools/
 cards/*/web/node_modules/
 *.blend1
+
+# --- Ape Synth job scratch (see work/README.md) ---
+work/blender-*/
+work/*.zip
+work/ape-synth/
+work/tmp/
+work/frames*/
+work/preview*/
+work/checkframes/
+work/run/
+work/run2/
+work/*.png
+work/stats*.txt
+
+# --- render build artifacts (regenerable) ---
+outputs/chimera-bohemian/
+outputs/chimera-hallelujah/

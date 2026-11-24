@@ -1,0 +1,21 @@
+{
+  "id": "proc_ape",
+  "name": "Procedural ape (authored test character)",
+  "status": "draft (authored for this job; the project ships no character)",
+  "about": "A study ape modelled and rigged from scratch in Blender with the bone names Ape Synth needs: Y-up armature in centimetres (rotated 90 deg on X), Advanced Skeleton / Mixamo bone names, a separate face mesh with jawOpen/mouthClose/mouthFunnel/mouthPucker, a mouth mesh with tongue, teeth and gums, and eyes. Meshes are ProcApe_<Part>_GEO. Built by work/char/build_ape.py.",
+  "match": {"mesh_name_contains": ["ProcApe_"], "bones": ["Hips", "Head", "LeftUpLeg", "RightUpLeg"]},
+  "bone_prefix": "",
+  "rename_bones": {},
+  "rename_shape_keys": {},
+  "meshes": {
+    "head": ["_Head_"],
+    "mouth": ["_Mouth_"],
+    "hat": ["_Hat_"],
+    "skin": ["_Fur_"],
+    "clothes": ["_Clothes_"],
+    "eyes": ["_Eyes_"],
+    "backdrop": ["Background"]
+  },
+  "base_pose": {"LeftArm": [0, 0, -38], "RightArm": [0, 0, 38], "LeftForeArm": [0, 0, -10], "RightForeArm": [0, 0, 10]},
+  "xray": {}
+}

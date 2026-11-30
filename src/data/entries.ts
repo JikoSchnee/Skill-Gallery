@@ -43,6 +43,23 @@ export const entries: GalleryEntry[] = [{
     { title: '观察 · 把控制权交给观看者', text: '加入三档外壳、深浅主题、随视角转动的三维坐标轴，以及可拖动收起的操作窗。封面取自实际运行的半剖模型。' },
   ], reflection: '逐步确认外观、内部布局和动作，比一次性堆叠功能更容易发现穿模与联动问题。这里的内部机构是用于交互展示的原创虚构设计，并非电影官方结构。',
 }, {
+  id: 'anatomy-leica-m3-006', number: '006', skill: 'anatomy',
+  source: 'https://github.com/wheresryan22/anatomy', title: '一帧之间，机械运转。',
+  summary: '用纯线条拆解一台徕卡 M3 胶片相机。',
+  description: '以单次过片 Leica M3 与 50mm Summicron 为原型，透过可旋转的三维线稿观察机身、镜头和内部组件，体验过片、快门与倒片的联动。',
+  model: 'GPT-6 Astra Medium', date: '2026-10-23', tags: ['三维线稿', '相机结构', '机械联动'],
+  cover: '/cards/anatomy-leica-m3/cover.png', artwork: '/cards/anatomy-leica-m3/cover.png', config: '',
+  results: [
+    { title: '打开相机交互演示', url: '/demos/leica-m3/index.html', kind: 'demo' },
+    { title: '相机线稿', url: '/cards/anatomy-leica-m3/cover.png', kind: 'image' },
+  ],
+  process: [
+    { title: '外观 · 线条勾勒机身', text: '以单次过片机型及 Summicron 50mm 镜头为参考，建立可旋转的黑白三维线稿。' },
+    { title: '内部 · 观察组件布局', text: '补建胶片通道、布帘快门、过片机构、测距组件和镜头，并支持半剖与分组观察。' },
+    { title: '动作 · 串联机械过程', text: '以慢放展示过片上弦、双帘释放和倒片收回，支持暂停与视角保持。' },
+  ],
+  reflection: '内部结构和运动为便于观察的近似演示，并非工厂级机械图纸。',
+}, {
   id: 'remotion-guide-003', number: '003', skill: 'remotion-best-practices',
   source: 'https://github.com/remotion-dev/skills', title: '让一个想法，动起来。',
   summary: '用代码制作视频，用动画展示技能。',
@@ -94,4 +111,7 @@ export const entries: GalleryEntry[] = [{
   ],
   reflection: '把一段歌拆成几何、遥测、动作和排版后，最容易忽略的是“停”的时刻：休止时缩回全头，反而让下一次开口更有重量。',
 }] satisfies GalleryEntry[];
-entries.sort((a, b) => a.number.localeCompare(b.number));
+entries.sort((a, b) => {
+  const position = (entry: GalleryEntry) => entry.id === 'anatomy-leica-m3-006' ? 2.5 : Number(entry.number);
+  return position(a) - position(b);
+});

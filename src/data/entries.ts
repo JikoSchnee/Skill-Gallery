@@ -98,6 +98,9 @@ export const entries: GalleryEntry[] = [{
   model: 'DeepSeek-V4.1-Flash High', date: '2026-11-20', tags: ['物理建模', '3D 解剖', '人声可视化', '代码视频'],
   cover: '/cards/chimera-bohemian/cover.png', artwork: '/cards/chimera-bohemian/cover.png', config: '',
   results: [
+    { title: '千本樱 · CHIMERA 初音风格调音', url: '/demos/chimera-miku/senbonzakura/preview.html', kind: 'demo' },
+    { title: '下载千本樱口型动作', url: '/demos/chimera-miku/senbonzakura/yyb-mouth.vmd', kind: 'link' },
+    { title: '下载 YYB 十周年初音口型动作', url: '/demos/chimera-miku/yyb-10th-mouth.vmd', kind: 'link' },
     { title: '播放 3D 人声可视化', url: '/cards/chimera-bohemian/video.mp4', kind: 'video' },
     { title: '9:16 封面', url: '/cards/chimera-bohemian/poster-9x16.png', kind: 'image' },
     { title: '3:4 封面', url: '/cards/chimera-bohemian/poster-3x4.png', kind: 'image' },

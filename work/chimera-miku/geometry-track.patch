@@ -1,0 +1,76 @@
+--- a/crates/chimera-cli/src/render.rs
++++ b/crates/chimera-cli/src/render.rs
+@@ -531,11 +531,32 @@
+ /// every `TELE_HOP` samples (`tele`). The two cadences are independent; taking telemetry is the
+ /// only thing that resets its RMS levels. The voice runs sample by sample, so the sound is the
+ /// same either way.
+-fn render_tracked(v: &mut HumanVoice, out: &mut [f32], artic: bool, tele: bool) -> Result<(Vec<Vec<f64>>, Option<TeleRecorder>), String> {
++fn render_tracked(v: &mut HumanVoice, out: &mut [f32], artic: bool, tele: bool, geometry: Option<&mut Vec<serde_json::Value>>) -> Result<(Vec<Vec<f64>>, Option<TeleRecorder>), String> {
+     let a_hop = FS as usize / ARTIC_RATE;
+-    let frame = |v: &HumanVoice| {
++    let mut geometry = geometry;
++    let mut frame = |v: &HumanVoice| {
+         let mut tract = chimera::anatomy::human::HumanVocalTract::new(v.airway.body.clone());
+         let f = tract.compute_new(&v.artic.x);
++        if let Some(frames) = geometry.as_deref_mut() {
++            frames.push(serde_json::json!({
++                "scale": v.airway.body.scale,
++                "pharynx": v.airway.body.pharynx,
++                "bodyLipWidth": v.airway.body.lip_width,
++                "lateral": v.artic.x.lateral,
++                "jaw": v.artic.x.jaw,
++                "lipWidth": v.artic.x.lip_width,
++                "glottis": f.glottis,
++                "tongue": f.tongue,
++                "tip": f.tip,
++                "velum": f.velum,
++                "epiglottis": f.epiglottis,
++                "grid": f.grid,
++                "upperLipProfile": f.upper_lip,
++                "lowerLipProfile": f.lower_lip,
++                "upperLip": f.upper_lip[6],
++                "lowerLip": f.lower_lip[6],
++            }));
++        }
+         let u = f.upper_lip[6]; let l = f.lower_lip[6];
+         vec![u.y, l.y, u.x, l.x, v.artic.x.lip_width, v.artic.x.jaw]
+     };
+@@ -579,11 +600,14 @@
+ pub fn notes(ctx: &Ctx, a: &[String]) -> Result<(), String> {
+     let mut artic_out: Option<String> = None;
+     let mut tele_out: Option<String> = None;
++    let mut geometry_out: Option<String> = None;
+     let mut rest = Vec::new();
+     let mut it = a.iter();
+     while let Some(x) = it.next() {
+         if x == "--artic" {
+             artic_out = Some(it.next().ok_or("--artic needs a file")?.clone());
++        } else if x == "--geometry" {
++            geometry_out = Some(it.next().ok_or("--geometry needs a file")?.clone());
+         } else if x == "--tele" {
+             tele_out = Some(it.next().ok_or("--tele needs a file")?.clone());
+         } else {
+@@ -673,8 +697,10 @@
+     flush(&mut phrase, start, &mut v, &mut end);
+     let n = js_round(FS * (end + 0.4)) as usize;
+     let mut out = vec![0f32; n];
+-    let (frames, rec) = if artic_out.is_some() || tele_out.is_some() {
+-        render_tracked(&mut v, &mut out, artic_out.is_some(), tele_out.is_some())?
++    let mut geometry = geometry_out.as_ref().map(|_| Vec::new());
++    let record_artic = artic_out.is_some() || geometry.is_some();
++    let (frames, rec) = if record_artic || tele_out.is_some() {
++        render_tracked(&mut v, &mut out, record_artic, tele_out.is_some(), geometry.as_mut())?
+     } else {
+         render_blocks(&mut v, &mut out);
+         (Vec::new(), None)
+@@ -685,6 +711,10 @@
+         let j = serde_json::json!({"rate": ARTIC_RATE, "body": body_name, "keys": ["upperY","lowerY","upperX","lowerX","lipWidth","jaw"], "frames": frames});
+         std::fs::write(path, j.to_string()).map_err(|e| format!("{path}: {e}"))?;
+         println!("{path}: {} frames at {ARTIC_RATE} Hz", frames.len());
++    }
++    if let (Some(path), Some(frames)) = (&geometry_out, geometry) {
++        let track = serde_json::json!({"rate": ARTIC_RATE, "frames": frames});
++        std::fs::write(path, track.to_string()).map_err(|e| format!("{path}: {e}"))?;
+     }
+     if let (Some(path), Some(r)) = (&tele_out, rec) {
+         std::fs::write(path, r.bytes(body_mix(body_name)?)).map_err(|e| format!("{path}: {e}"))?;

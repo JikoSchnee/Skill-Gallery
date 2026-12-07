@@ -1,6 +1,6 @@
 import {Euler, MathUtils, Matrix4, Vector3} from 'three';
 
-export function animateHead(source, rendered, motion, sound, decode) {
+export function animateHead(source, rendered, motion, sound, decode, [bpm, firstBeat] = [154, .27]) {
     const weights = decode(motion.headWeights, Uint8Array);
     const moving = Array.from(weights.keys()).filter(index => weights[index]);
     const pivot = new Vector3().fromArray(motion.pivot);
@@ -18,7 +18,7 @@ export function animateHead(source, rendered, motion, sound, decode) {
     const previous = {yaw: 0, pitch: 0, time: performance.now()};
 
     return function update(time, camera, matrix, snap) {
-        const beat = (time - .27) * 154 / 60;
+        const beat = (time - firstBeat) * bpm / 60;
         const phrase = MathUtils.smoothstep(time, start, start + .40) *
             (1 - MathUtils.smoothstep(time, end - .35, end + .10));
         rotation.set(

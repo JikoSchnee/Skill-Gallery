@@ -1,0 +1,459 @@
+{
+  "bpm": 154,
+  "lyrics": "せ お ぼ お ざ く ら よ る に ま ぎ れ き み の こ え も と ど か な い い",
+  "notes": [
+    [
+      62,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      69,
+      1.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      72,
+      0.5
+    ],
+    [
+      74,
+      0.5
+    ],
+    [
+      67,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      62,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      69,
+      1.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      70,
+      0.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      67,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      65,
+      1
+    ]
+  ],
+  "syllables": [
+    {
+      "text": "せ",
+      "onset": [
+        {
+          "ipa": "s"
+        }
+      ],
+      "nucleus": {
+        "ipa": "e"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "お",
+      "onset": [],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "ぼ",
+      "onset": [
+        {
+          "ipa": "b"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "お",
+      "onset": [],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "ざ",
+      "onset": [
+        {
+          "ipa": "dz"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "く",
+      "onset": [
+        {
+          "ipa": "k",
+          "aspirated": true,
+          "vot": 0.07
+        }
+      ],
+      "nucleus": {
+        "ipa": "ɯ"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "ら",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "よ",
+      "onset": [
+        {
+          "ipa": "j"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "る",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "ɯ"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "に",
+      "onset": [
+        {
+          "ipa": "ɲ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "ま",
+      "onset": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "ぎ",
+      "onset": [
+        {
+          "ipa": "g"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "れ",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "e"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "き",
+      "onset": [
+        {
+          "ipa": "k",
+          "aspirated": true,
+          "vot": 0.07
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "み",
+      "onset": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "の",
+      "onset": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "こ",
+      "onset": [
+        {
+          "ipa": "k",
+          "aspirated": true,
+          "vot": 0.07
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "え",
+      "onset": [],
+      "nucleus": {
+        "ipa": "e"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "も",
+      "onset": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "と",
+      "onset": [
+        {
+          "ipa": "t",
+          "aspirated": true,
+          "vot": 0.05
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "ど",
+      "onset": [
+        {
+          "ipa": "d"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "か",
+      "onset": [
+        {
+          "ipa": "k",
+          "aspirated": true,
+          "vot": 0.07
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "な",
+      "onset": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "い",
+      "onset": [],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    },
+    {
+      "text": "い",
+      "onset": [],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "wordEnd": true,
+      "phraseEnd": false
+    }
+  ],
+  "t0": 0.27,
+  "vibrato": 4,
+  "voicePreset": "miku-senbonzakura"
+}

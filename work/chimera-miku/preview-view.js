@@ -12,7 +12,7 @@ const modelPositions = geometry.getAttribute('position');
 const renderPositions = modelPositions.clone().setUsage(T.DynamicDrawUsage);
 geometry.setAttribute('position', renderPositions);
 const updateFace = animateFace(modelPositions, data.face, decode);
-const updateHead = animateHead(modelPositions, renderPositions, data.headMotion, data.face.sound, decode);
+const updateHead = animateHead(modelPositions, renderPositions, data.headMotion, data.face.sound, decode, data.face.beat);
 const headMatrix = new T.Matrix4();
 const canvas=document.querySelector('canvas'),audio=document.querySelector('audio');
 const renderer=new T.WebGLRenderer({canvas,antialias:true});

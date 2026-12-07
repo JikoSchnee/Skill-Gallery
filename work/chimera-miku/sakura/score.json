@@ -1,0 +1,234 @@
+{
+  "bpm": 112.0,
+  "t0": 0.27,
+  "vibrato": 6,
+  "voicePreset": "miku-senbonzakura",
+  "notes": [
+    [
+      71,
+      1.0
+    ],
+    [
+      71,
+      1.0
+    ],
+    [
+      73,
+      2.0
+    ],
+    [
+      71,
+      1.0
+    ],
+    [
+      71,
+      1.0
+    ],
+    [
+      73,
+      2.0
+    ],
+    [
+      71,
+      1.0
+    ],
+    [
+      73,
+      1.0
+    ],
+    [
+      74,
+      1.0
+    ],
+    [
+      73,
+      1.0
+    ],
+    [
+      71,
+      1.0
+    ],
+    [
+      73,
+      0.5
+    ],
+    [
+      71,
+      0.5
+    ],
+    [
+      67,
+      2.0
+    ]
+  ],
+  "syllables": [
+    {
+      "text": "sa",
+      "onset": [
+        {
+          "ipa": "s"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "ku",
+      "onset": [
+        {
+          "ipa": "k"
+        }
+      ],
+      "nucleus": {
+        "ipa": "ɯ"
+      },
+      "coda": []
+    },
+    {
+      "text": "ra",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "sa",
+      "onset": [
+        {
+          "ipa": "s"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "ku",
+      "onset": [
+        {
+          "ipa": "k"
+        }
+      ],
+      "nucleus": {
+        "ipa": "ɯ"
+      },
+      "coda": []
+    },
+    {
+      "text": "ra",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "ya",
+      "onset": [
+        {
+          "ipa": "j"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "yo",
+      "onset": [
+        {
+          "ipa": "j"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "i",
+      "onset": [],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": []
+    },
+    {
+      "text": "no",
+      "onset": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "so",
+      "onset": [
+        {
+          "ipa": "s"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "ra",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "wa",
+      "onset": [
+        {
+          "ipa": "w"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    }
+  ],
+  "source": {
+    "url": "https://www.daisyfield.com/music/jpm/xml/NGS04-Sakura-Koto.xml",
+    "measures": [
+      1,
+      4
+    ],
+    "transposeSemitones": -3
+  }
+}

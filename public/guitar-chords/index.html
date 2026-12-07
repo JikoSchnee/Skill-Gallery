@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>吉他和弦 · 手型试验</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:#252723;font-family:system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:32px}header{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}h1{font-size:clamp(30px,5vw,54px);margin:4px 0}p{color:#676a61;line-height:1.6}.layout{display:grid;grid-template-columns: minmax(0,1fr) 280px;gap:20px;margin-top:22px}.viewer{height: min(65vh,650px);min-height:380px;background:#dedbd2;border-radius:18px;overflow:hidden;position:relative}.view-stack{display:flex;flex-direction:column;gap:0;align-self:start}.fixed-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.fixed-view{height:max(190px,min(32.5vh,325px));min-height:0}@media(max-width:700px){.fixed-view{height:max(150px,24vh)}}.viewer canvas{width:100%;height:100%;display:block}.hint{position:absolute;bottom:14px;left:18px;font-size:13px;color:#555}.panel{background:white;border-radius:18px;padding:22px}.buttons{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #d8d8ce;background:white;border-radius:30px;padding:10px 16px;font-size:15px;cursor:pointer}button.active{background:#263e33;color:white;border-color:#263e33}button:disabled{opacity:.5;cursor:default}.diagram{font:20px/2 ui-monospace,monospace;white-space:pre;margin:12px 0}.small{font-size:12px}a{color:inherit}@media(max-width:700px){main{padding:20px}.layout{grid-template-columns:1fr}.viewer{height:48vh;min-height:300px}}
+/* 演出模式 */
+.stage-bar{display:none}
+body.stage-mode{background:#0b0c0f}
+body.stage-mode main{max-width:none;padding:0}
+body.stage-mode header,body.stage-mode .panel,body.stage-mode .fixed-views,body.stage-mode .hint{display:none}
+body.stage-mode .layout{grid-template-columns:1fr;margin:0;gap:0}
+body.stage-mode .view-stack{align-items:center;justify-content:center;min-height:100vh;padding:22px 22px 86px}
+body.stage-mode #view{width:min(94vw,calc(100vh - 120px));height:auto;min-height:0;aspect-ratio:1/1;background:#06070a;border-radius:16px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+body.stage-mode #view.ratio-43{aspect-ratio:4/3}
+body.stage-mode .stage-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;justify-content:center;gap:14px;padding:14px 20px;background:linear-gradient(to top,rgba(6,7,10,.96),rgba(6,7,10,.72));color:#d9d4c8;font-size:14px;backdrop-filter:blur(8px)}
+.stage-bar button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:inherit}
+.stage-bar button:hover{background:rgba(255,255,255,.14)}
+.stage-bar select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:30px;padding:9px 14px;font-size:14px}
+.stage-bar select option{color:#252723}
+.stage-bar .bar-note{opacity:.6;font-size:12px}
+.stage-bar .loop-toggle{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
+.stage-bar .loop-toggle input{width:16px;height:16px;accent-color:#e0b072;cursor:pointer}
+.stage-overlay{position:absolute;inset:0;pointer-events:none;color:#f3ede2;font-family:ui-sans-serif,system-ui,"PingFang SC","Noto Sans SC",sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3.4%,34px);text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.stage-overlay[hidden]{display:none}
+.ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.ov-title b{display:block;font-size:clamp(15px,2.2vw,22px);letter-spacing:.42em;font-weight:600}
+.ov-title span{display:block;margin-top:6px;font-size:clamp(11px,1.3vw,13px);letter-spacing:.14em;opacity:.62}
+.ov-shot{display:flex;align-items:center;gap:8px;font-size:clamp(10px,1.2vw,12px);letter-spacing:.12em;opacity:.72;white-space:nowrap}
+.ov-shot i{font-style:normal;font-variant-numeric:tabular-nums;padding:2px 7px;border:1px solid rgba(243,237,226,.4);border-radius:20px}
+.ov-chord{display:flex;align-items:baseline;gap:16px;margin-top:auto;margin-bottom:clamp(12px,2.6%,26px)}
+.ov-chord b{font-size:clamp(46px,9vw,104px);line-height:.86;font-weight:300;letter-spacing:.02em;font-family:ui-serif,Georgia,"Songti SC",serif}
+.ov-chord b.is-new{animation:chordIn .42s cubic-bezier(.2,.9,.2,1)}
+@keyframes chordIn{from{opacity:.25;transform:translateY(.2em) scale(1.06);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.ov-chord span{font-size:clamp(12px,1.6vw,16px);letter-spacing:.3em;opacity:.7}
+.ov-foot{display:grid;gap:10px}
+.ov-dots{display:flex;gap:7px}
+.ov-dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,237,226,.22);transition:background .25s,transform .25s}
+.ov-dots i.is-on{background:#f3ede2;transform:scale(1.35)}
+.ov-bar{height:2px;background:rgba(243,237,226,.16);overflow:hidden;border-radius:2px}
+.ov-bar i{display:block;height:100%;background:#f3ede2;transform-origin:left;transform:scaleX(0)}
+.ov-sections{display:flex;justify-content:space-between;font-size:clamp(10px,1.15vw,12px);letter-spacing:.16em;opacity:.5}
+.ov-sections span{transition:opacity .3s,color .3s}
+.ov-sections span.is-on{opacity:1;color:#ffd9a6}
+</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><main><header><div><p>GUITAR HAND STUDY / 01</p><h1>和弦手型试验</h1></div><p>选择和弦，再点弦听音。<br>拖动旋转 · 滚动缩放</p></header><div class="layout"><div class="view-stack"><div class="viewer" id="view"><span class="hint" id="status">正在加载手模型…</span></div><div class="fixed-views"><div class="viewer fixed-view" id="fixedView1"><span class="hint">固定视图 1</span></div><div class="viewer fixed-view" id="fixedView2"><span class="hint">固定视图 2</span></div></div></div><aside class="panel"><p>帕赫贝尔 · D 大调卡农</p><button id="canon" disabled>播放演示</button><p id="canonStatus" class="small">指弹改编 · 76 BPM</p><p>演出模式</p><div class="buttons"><button id="stagePlay" disabled>▶ 进入演出模式</button></div><p class="small">暗场舞台 · 12 个自动运镜 · 景深、辉光与光扫。方形画幅，可切 4:3。默认循环播放，一圈 48 拍，头尾无缝衔接。</p><p>手部皮肤</p><div class="buttons" id="skins"></div><p class="small">肉色皮肤、手腕缝线、手背疤痕与暗红指甲，参考图风格。切换有约 0.45 秒渐变。</p><p>选择和弦</p><div class="buttons" id="buttons"></div><h2 id="name"></h2><div class="diagram" id="diagram"></div><p id="description"></p><p>观察角度</p><div class="buttons" id="views"></div><p class="small">当前视角参数</p><pre id="cameraValues" class="small" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><button id="copyCamera" type="button">复制视角参数</button><span id="copyCameraStatus" class="small" aria-live="polite"></span><p>右手奏法</p><div class="buttons" id="technique"><button value="finger">指弹</button><button value="pick">拨片</button></div><p id="fingering"></p><div class="buttons" id="pluck"></div><p>扫弦范围 <select id="rangeMode" aria-label="扫弦范围"><option value="auto">按和弦</option><option value="custom">自选范围</option></select></p><p id="endpoints" hidden><select aria-label="范围端点一"></select> 至 <select aria-label="范围端点二"></select></p><div class="buttons" id="sweep"><button value="down" disabled>↓ 下扫</button><button value="up" disabled>↑ 上扫</button></div><p id="rangeMessage" hidden>所选范围内没有可弹的弦。</p><p id="played" aria-live="polite"></p><p class="small">电吉他：<a href="https://mint.gg/free-3d-models/electric-guitar">Mint · CC0</a>。手模型：<a href="https://github.com/emmalieker/anatomical-hand-model">Emma L. D. Lieker</a> · CC BY-NC 4.0，限非商业用途。</p></aside></div></main><div class="stage-bar"><button id="stageStop" type="button">■ 停止</button><label class="loop-toggle"><input type="checkbox" id="stageLoop" checked> 循环播放</label><label>皮肤 <select id="stageSkin"><option value="default">默认</option><option value="thing">Thing</option></select></label><label>画幅 <select id="stageAspect"><option value="1:1">1:1</option><option value="4:3">4:3</option></select></label><button id="stageExit" type="button">退出演出模式</button><span class="bar-note">Esc 退出</span></div><script type="module" src="./bundle.js"></script></body></html>

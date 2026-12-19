@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>小城堡 · 三维线稿</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"../anatomy-sr6/vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main class="plate">
+    <header class="heading">
+      <h1>小城堡</h1>
+      <p>三维线稿</p>
+    </header>
+
+    <div class="drawing">
+      <div id="viewport" tabindex="0" role="img" aria-label="四座圆塔围绕中央主堡。拖动或用方向键旋转，滚轮或加减键缩放，0 键复位。"></div>
+      <p id="status" role="status">正在绘制小城堡…</p>
+      <noscript>启用 JavaScript 后即可旋转查看小城堡。</noscript>
+    </div>
+
+    <footer class="toolbar">
+      <nav aria-label="观察方向">
+        <button type="button" data-view="isometric" aria-pressed="true" disabled>立体</button>
+        <button type="button" data-view="front" aria-pressed="false" disabled>正面</button>
+        <button type="button" data-view="top" aria-pressed="false" disabled>俯视</button>
+        <button type="button" id="reset" disabled>复位</button>
+      </nav>
+      <button type="button" class="bridge" id="bridge" disabled>升起吊桥</button>
+    </footer>
+    <p class="hint"><span class="mouse">拖动旋转 · 滚轮缩放</span><span class="touch">单指旋转 · 双指缩放</span></p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import model from './classic.glb';
+import song from '../../public/demos/chimera-miku/voice.mp3';
+const audio=document.querySelector('audio'),canvas=document.querySelector('canvas');
+audio.src=song;
+const renderer=new T.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0xeaf2f3);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(33,1,.1,100);
+cam.position.set(.65,17.7,10.3);
+const orbit=new OrbitControls(cam,canvas);orbit.target.set(0,17.58,0);orbit.enablePan=false;orbit.minDistance=3;orbit.maxDistance=12;orbit.update();
+scene.add(new T.HemisphereLight(0xfffaf4,0xc9d3dd,1.65));
+const sun=new T.DirectionalLight(0xfff6ee,1.45);sun.position.set(-4,7,6);scene.add(sun);
+new GLTFLoader().load(model,g=>{
+ scene.add(g.scene);
+ const mixer=new T.AnimationMixer(g.scene),action=mixer.clipAction(g.animations[0]);
+ action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();
+ const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+ new ResizeObserver(resize).observe(canvas);resize();
+ renderer.setAnimationLoop(()=>{mixer.setTime(Math.min(audio.currentTime,g.animations[0].duration));renderer.render(scene,cam);});
+ audio.controls=true;
+},undefined,()=>document.querySelector('p').textContent='头部模型加载失败。');

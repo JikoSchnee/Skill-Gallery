@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>卡斯泰尔诺堡 · 铅笔建筑模型</title>
+  <link rel="stylesheet" href="../little-castle/style.css">
+  <script type="importmap">{"imports":{"three":"../anatomy-sr6/vendor/three.module.js"}}</script>
+  <style>
+    #pad,#person,.walkhint,.walking nav,.walking .gesture {display:none}
+    .walking #person,.walking .walkhint {display:inline-block}
+    .toolbar {flex-wrap:wrap}
+    #pad {position:absolute;bottom:12px;left:12px;width:82px;height:82px;border:1px solid #686157;border-radius:50%;background:#faf8efc9;align-items:center;justify-content:center;touch-action:none}
+    #pad span {width:30px;height:30px;background:#655f55;border-radius:50%;pointer-events:none}
+    @media(pointer:coarse){.walking #pad{display:flex}}
+    .notes { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+    .notes a { color: inherit; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="plate">
+    <header class="heading">
+      <h1>卡斯泰尔诺堡</h1>
+      <p>铅笔建筑模型</p>
+    </header>
+
+    <div class="drawing">
+      <div id="viewport" tabindex="0" role="region" aria-label="岩脊上的中世纪石堡，入口石路通向内院和高处的主堡。可拖动或用方向键旋转，滚轮或加减键缩放，按 0 复位。"></div>
+      <div id="pad" aria-label="移动摇杆"><span></span></div>
+      <p id="status" role="status" hidden></p>
+      <noscript>启用 JavaScript 后即可查看三维模型。</noscript>
+    </div>
+
+    <footer class="toolbar">
+      <nav aria-label="观察方向">
+        <button type="button" data-view="isometric" aria-pressed="true" disabled>立体</button>
+        <button type="button" data-view="front" aria-pressed="false" disabled>西立面</button>
+        <button type="button" data-view="top" aria-pressed="false" disabled>鸟瞰</button>
+        <button type="button" id="reset" disabled>复位</button>
+      </nav>
+      <div><button id="explore" disabled>进入漫游</button><button id="person">切到第一人称</button></div>
+    </footer>
+    <p class="hint notes">
+      <span class="walkhint">摇杆或 WASD 移动 · 拖动环顾 · V 切换人称</span>
+      <span class="mouse gesture">拖动旋转 · 滚轮缩放</span><span class="touch gesture">单指旋转 · 双指缩放</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Castelnaud_1.jpg">西侧实景</a>
+      <a href="https://commons.wikimedia.org/wiki/File:Le_ch%C3%A2teau_de_Castelnaud.jpg">岩脊远景</a>
+      <a href="https://castelnaud.com/wp-content/uploads/2024/02/Depliant-CASTELNAUD-2024.pdf#page=2">官方鸟瞰图与航拍</a>
+    </p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

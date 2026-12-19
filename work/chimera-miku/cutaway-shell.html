@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YYB 初音 · 左半剖面</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf1f2;color:#173d44;font:15px/1.45 system-ui}
+main{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+canvas{width:100%;height:100%;min-height:0;touch-action:none}
+footer{padding:12px 20px 18px;text-align:center;background:#eef5f5}
+footer strong{font-size:16px;letter-spacing:.03em}
+footer p{margin:4px 0 9px}
+footer small{color:#4a686d}
+audio{display:block;width:min(92vw,430px);margin:0 auto}
+</style>
+<main>
+<canvas aria-label="可旋转的 YYB 初音头部。左半边显示网格剖面和口腔、牙齿、舌头等内部结构。"></canvas>
+<footer>
+<strong>YYB 初音 · 左半剖面</strong>
+<p>拖动旋转，检查口型与内部结构　·　左半开窗显示口腔和眼部结构</p>
+<small>完整贴图右半 · 青绿色网格左半　／　模型：三目YYB　角色：Crypton Future Media</small>
+<audio preload="auto" controls src="AUDIO_DATA"></audio>
+</footer>
+</main>
+<script type="application/json" id="model">MODEL_DATA</script>
+<script type="module">RENDER_SCRIPT</script>
+</html>

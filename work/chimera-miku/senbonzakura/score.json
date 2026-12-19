@@ -1,0 +1,399 @@
+{
+  "bpm": 154,
+  "t0": 0.27,
+  "vibrato": 4,
+  "voicePreset": "miku-senbonzakura",
+  "notes": [
+    [
+      62,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      69,
+      1.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      72,
+      0.5
+    ],
+    [
+      74,
+      0.5
+    ],
+    [
+      67,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      62,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      67,
+      0.75
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      69,
+      1.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      70,
+      0.5
+    ],
+    [
+      69,
+      0.5
+    ],
+    [
+      67,
+      0.5
+    ],
+    [
+      65,
+      0.5
+    ],
+    [
+      65,
+      1.0
+    ]
+  ],
+  "syllables": [
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "s"
+        }
+      ],
+      "nucleus": {
+        "ipa": "e"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [
+        {
+          "ipa": "m"
+        }
+      ]
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "b"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": [
+        {
+          "ipa": "n"
+        }
+      ]
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "z"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "k"
+        }
+      ],
+      "nucleus": {
+        "ipa": "ɯ"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "j"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "ɯ"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "g"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "ɾ"
+        }
+      ],
+      "nucleus": {
+        "ipa": "e"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "k"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "k"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [],
+      "nucleus": {
+        "ipa": "e"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "m"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "t"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "d"
+        }
+      ],
+      "nucleus": {
+        "ipa": "o"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "k"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [
+        {
+          "ipa": "n"
+        }
+      ],
+      "nucleus": {
+        "ipa": "a"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": []
+    },
+    {
+      "text": "",
+      "onset": [],
+      "nucleus": {
+        "ipa": "i"
+      },
+      "coda": [],
+      "melisma": true
+    }
+  ]
+}

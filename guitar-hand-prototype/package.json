@@ -1,0 +1,10 @@
+{
+  "name": "guitar-hand-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "render": "node render.mjs", "test": "node --test" },
+  "dependencies": { "@coderline/alphatab": "1.9.0" }
+}

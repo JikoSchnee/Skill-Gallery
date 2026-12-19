@@ -1,0 +1,27 @@
+diff --git a/crates/chimera-cli/src/render.rs b/crates/chimera-cli/src/render.rs
+index a41dead..47de863 100644
+--- a/crates/chimera-cli/src/render.rs
++++ b/crates/chimera-cli/src/render.rs
+@@ -533,7 +533,12 @@ impl TeleRecorder {
+ /// same either way.
+ fn render_tracked(v: &mut HumanVoice, out: &mut [f32], artic: bool, tele: bool) -> Result<(Vec<Vec<f64>>, Option<TeleRecorder>), String> {
+     let a_hop = FS as usize / ARTIC_RATE;
+-    let frame = |v: &HumanVoice| ArticKey::ALL.iter().map(|k| js_round(v.artic.x.get(*k) * 1e4) / 1e4).collect();
++    let frame = |v: &HumanVoice| {
++        let mut tract = chimera::anatomy::human::HumanVocalTract::new(v.airway.body.clone());
++        let f = tract.compute_new(&v.artic.x);
++        let u = f.upper_lip[6]; let l = f.lower_lip[6];
++        vec![u.y, l.y, u.x, l.x, v.artic.x.lip_width, v.artic.x.jaw]
++    };
+     let mut frames = if artic { vec![frame(v)] } else { Vec::new() };
+     let mut rec = if tele { Some(TeleRecorder::new(v)) } else { None };
+     let n = out.len();
+@@ -658,7 +663,7 @@ pub fn notes(ctx: &Ctx, a: &[String]) -> Result<(), String> {
+     ctx.write_wav(&out_name, &out)?;
+     println!("{out_name}: {} s, peak {}, {} notes", fixed(n as f64 / FS, 2), fixed(peak(&out), 3), sounding);
+     if let Some(path) = &artic_out {
+-        let j = serde_json::json!({"rate": ARTIC_RATE, "body": body_name, "keys": ArticKey::NAMES, "frames": frames});
++        let j = serde_json::json!({"rate": ARTIC_RATE, "body": body_name, "keys": ["upperY","lowerY","upperX","lowerX","lipWidth","jaw"], "frames": frames});
+         std::fs::write(path, j.to_string()).map_err(|e| format!("{path}: {e}"))?;
+         println!("{path}: {} frames at {ARTIC_RATE} Hz", frames.len());
+     }
